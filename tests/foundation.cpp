@@ -1,8 +1,13 @@
 #include <numoneta/hrr/foundation.hpp>
 #include <limits>
 using namespace numoneta::hrr;
-constexpr Amount r = 10000000LL * kCoin; // illustrative only
+constexpr Amount r = kReserve; // agreed design; not active consensus
 static_assert(!kProductionClaimsEnabled);
+static_assert(kCap == 555000000LL * kCoin);
+static_assert(kOrdinaryCap == 300000000LL * kCoin);
+static_assert(kReserve == 255000000LL * kCoin);
+static_assert(!ValidAccounting({r-1, 0, 0}));
+static_assert(!ValidAccounting({r+1, 0, 0}));
 static_assert(MatchesBoundary(kGenesis, kBoundaryHeight, kBoundaryHash));
 static_assert(!MatchesBoundary(kGenesis, kBoundaryHeight + 1, kBoundaryHash));
 static_assert(!MatchesBoundary("wrong", kBoundaryHeight, kBoundaryHash));
