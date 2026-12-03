@@ -1,0 +1,17 @@
+name: HRR entitlement accounting
+on:
+  push:
+    branches: [development/hrr-entitlement-accounting]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cmake -S . -B /tmp/hrr-build -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/hrr-build --parallel 2
+          ctest --test-dir /tmp/hrr-build --output-on-failure --no-tests=error
